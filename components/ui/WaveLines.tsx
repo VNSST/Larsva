@@ -1,7 +1,7 @@
 // Fine flowing lines, like silk, used as a decorative background on dark and light sections.
 type Props = { className?: string; color?: string };
 
-export default function WaveLines({ className = '', color = '#B69CFF' }: Props) {
+export default function WaveLines({ className = '', color = '#22D3EE' }: Props) {
   const lines = Array.from({ length: 18 }, (_, i) => i);
   return (
     <svg className={className} viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true" focusable="false">

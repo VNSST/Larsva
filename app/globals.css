@@ -1,32 +1,35 @@
 @import "tailwindcss";
 
 /* ===== DESIGN TOKENS =====
-   Indigo-to-violet brand, Sora type, soft lavender surfaces and deep plum dark sections. */
+   Taken from the logo: deep navy, and a cyan -> green -> yellow gradient. Sora type. */
 @theme {
   /* Surfaces */
   --color-bg: #FFFFFF;
-  --color-bg-alt: #F6F4FD;
-  --color-dark: #0D0726;
-  --color-dark-card: #1A1140;
+  --color-bg-alt: #F2F8FA;
+  --color-dark: #070B24;
+  --color-dark-card: #111737;
 
   /* Text */
-  --color-ink: #120A33;
-  --color-ink-2: #4E4870;
-  --color-on-dark: #CFC8EC;
+  --color-ink: #0B1230;
+  --color-ink-2: #4A5372;
+  --color-on-dark: #C3CBE6;
 
   /* Lines and accent */
-  --color-line: #E7E3F7;
-  --color-line-dark: #3A2F6B;
-  --color-accent: #4A1FD6;
-  --color-accent-hover: #3C17B5;
-  --color-accent-soft: #EFEAFE;
-  --color-violet: #8B2CF5;
+  --color-line: #E2E9F1;
+  --color-line-dark: #26305A;
+  --color-accent: #0E7490;
+  --color-accent-hover: #0B5F77;
+  --color-accent-soft: #E3F7FA;
+  /* Logo gradient */
+  --color-brand-cyan: #00D4F0;
+  --color-brand-green: #4BE08A;
+  --color-brand-yellow: #FFD400;
 
   /* Legacy aliases still used by the privacy policy page */
-  --color-text-primary: #120A33;
-  --color-text-secondary: #4E4870;
-  --color-text-muted: #4E4870;
-  --color-bg-dark: #0D0726;
+  --color-text-primary: #0B1230;
+  --color-text-secondary: #4A5372;
+  --color-text-muted: #4A5372;
+  --color-bg-dark: #070B24;
 
   /* Type */
   --font-heading: var(--font-sora), 'Sora', system-ui, sans-serif;
@@ -63,11 +66,11 @@
   }
 
   ::selection {
-    background: rgba(74, 31, 214, 0.18);
+    background: rgba(0, 212, 240, 0.22);
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-violet);
+    outline: 2px solid #0891B2;
     outline-offset: 2px;
   }
 }
@@ -93,7 +96,7 @@
 
   .section-alt { background: var(--color-bg-alt); }
 
-  /* Deep plum with two soft violet glows */
+  /* Logo navy with soft cyan and green glows */
   .section-dark,
   .page-hero {
     position: relative;
@@ -101,8 +104,8 @@
     overflow: hidden;
     color: var(--color-on-dark);
     background:
-      radial-gradient(60% 80% at 85% 0%, rgba(139, 44, 245, 0.35), transparent 60%),
-      radial-gradient(50% 70% at 0% 100%, rgba(74, 31, 214, 0.35), transparent 60%),
+      radial-gradient(60% 80% at 85% 0%, rgba(0, 212, 240, 0.22), transparent 60%),
+      radial-gradient(50% 70% at 0% 100%, rgba(75, 224, 138, 0.16), transparent 60%),
       var(--color-dark);
   }
 
@@ -135,7 +138,7 @@
     z-index: -1;
     opacity: 0.35;
     pointer-events: none;
-    background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201200%20400%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M-50%20260%20C%20200%20120%2C%20420%20380%2C%20640%20220%20S%201050%2080%2C%201260%20200%22%20fill%3D%22none%22%20stroke%3D%22%23B69CFF%22%20stroke-width%3D%221%22%20stroke-opacity%3D%220.15%22/%3E%3Cpath%20d%3D%22M-50%20264%20C%20200%20114%2C%20420%20383%2C%20640%20218%20S%201050%2087%2C%201260%20203%22%20fill%3D%22none%22%20stroke%3D%22%23B69CFF%22%20stroke-width%3D%221%22%20stroke-opacity%3D%220.22%22/%3E%3Cpath%20d%3D%22M-50%20268%20C%20200%20108%2C%20420%20386%2C%20640%20216%20S%201050%2094%2C%201260%20206%22%20fill%3D%22none%22%20stroke%3D%22%23B69CFF%22%20stroke-width%3D%221%22%20stroke-opacity%3D%220.29%22/%3E%3Cpath%20d%3D%22M-50%20272%20C%20200%20102%2C%20420%20389%2C%20640%20214%20S%201050%20101%2C%201260%20209%22%20fill%3D%22none%22%20stroke%3D%22%23B69CFF%22%20stroke-width%3D%221%22%20stroke-opacity%3D%220.36%22/%3E%3Cpath%20d%3D%22M-50%20276%20C%20200%2096%2C%20420%20392%2C%20640%20212%20S%201050%20108%2C%201260%20212%22%20fill%3D%22none%22%20stroke%3D%22%23B69CFF%22%20stroke-width%3D%221%22%20stroke-opacity%3D%220.43%22/%3E%3Cpath%20d%3D%22M-50%20280%20C%20200%2090%2C%20420%20395%2C%20640%20210%20S%201050%20115%2C%201260%20215%22%20fill%3D%22none%22%20stroke%3D%22%23B69CFF%22%20stroke-width%3D%221%22%20stroke-opacity%3D%220.50%22/%3E%3Cpath%20d%3D%22M-50%20284%20C%20200%2084%2C%20420%20398%2C%20640%20208%20S%201050%20122%2C%201260%20218%22%20fill%3D%22none%22%20stroke%3D%22%23B69CFF%22%20stroke-width%3D%221%22%20stroke-opacity%3D%220.15%22/%3E%3Cpath%20d%3D%22M-50%20288%20C%20200%2078%2C%20420%20401%2C%20640%20206%20S%201050%20129%2C%201260%20221%22%20fill%3D%22none%22%20stroke%3D%22%23B69CFF%22%20stroke-width%3D%221%22%20stroke-opacity%3D%220.22%22/%3E%3Cpath%20d%3D%22M-50%20292%20C%20200%2072%2C%20420%20404%2C%20640%20204%20S%201050%20136%2C%201260%20224%22%20fill%3D%22none%22%20stroke%3D%22%23B69CFF%22%20stroke-width%3D%221%22%20stroke-opacity%3D%220.29%22/%3E%3Cpath%20d%3D%22M-50%20296%20C%20200%2066%2C%20420%20407%2C%20640%20202%20S%201050%20143%2C%201260%20227%22%20fill%3D%22none%22%20stroke%3D%22%23B69CFF%22%20stroke-width%3D%221%22%20stroke-opacity%3D%220.36%22/%3E%3Cpath%20d%3D%22M-50%20300%20C%20200%2060%2C%20420%20410%2C%20640%20200%20S%201050%20150%2C%201260%20230%22%20fill%3D%22none%22%20stroke%3D%22%23B69CFF%22%20stroke-width%3D%221%22%20stroke-opacity%3D%220.43%22/%3E%3Cpath%20d%3D%22M-50%20304%20C%20200%2054%2C%20420%20413%2C%20640%20198%20S%201050%20157%2C%201260%20233%22%20fill%3D%22none%22%20stroke%3D%22%23B69CFF%22%20stroke-width%3D%221%22%20stroke-opacity%3D%220.50%22/%3E%3Cpath%20d%3D%22M-50%20308%20C%20200%2048%2C%20420%20416%2C%20640%20196%20S%201050%20164%2C%201260%20236%22%20fill%3D%22none%22%20stroke%3D%22%23B69CFF%22%20stroke-width%3D%221%22%20stroke-opacity%3D%220.15%22/%3E%3Cpath%20d%3D%22M-50%20312%20C%20200%2042%2C%20420%20419%2C%20640%20194%20S%201050%20171%2C%201260%20239%22%20fill%3D%22none%22%20stroke%3D%22%23B69CFF%22%20stroke-width%3D%221%22%20stroke-opacity%3D%220.22%22/%3E%3Cpath%20d%3D%22M-50%20316%20C%20200%2036%2C%20420%20422%2C%20640%20192%20S%201050%20178%2C%201260%20242%22%20fill%3D%22none%22%20stroke%3D%22%23B69CFF%22%20stroke-width%3D%221%22%20stroke-opacity%3D%220.29%22/%3E%3Cpath%20d%3D%22M-50%20320%20C%20200%2030%2C%20420%20425%2C%20640%20190%20S%201050%20185%2C%201260%20245%22%20fill%3D%22none%22%20stroke%3D%22%23B69CFF%22%20stroke-width%3D%221%22%20stroke-opacity%3D%220.36%22/%3E%3Cpath%20d%3D%22M-50%20324%20C%20200%2024%2C%20420%20428%2C%20640%20188%20S%201050%20192%2C%201260%20248%22%20fill%3D%22none%22%20stroke%3D%22%23B69CFF%22%20stroke-width%3D%221%22%20stroke-opacity%3D%220.43%22/%3E%3Cpath%20d%3D%22M-50%20328%20C%20200%2018%2C%20420%20431%2C%20640%20186%20S%201050%20199%2C%201260%20251%22%20fill%3D%22none%22%20stroke%3D%22%23B69CFF%22%20stroke-width%3D%221%22%20stroke-opacity%3D%220.50%22/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+    background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201200%20400%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M-50%20260%20C%20200%20120%2C%20420%20380%2C%20640%20220%20S%201050%2080%2C%201260%20200%22%20fill%3D%22none%22%20stroke%3D%22%2322D3EE%22%20stroke-width%3D%221%22%20stroke-opacity%3D%220.15%22/%3E%3Cpath%20d%3D%22M-50%20264%20C%20200%20114%2C%20420%20383%2C%20640%20218%20S%201050%2087%2C%201260%20203%22%20fill%3D%22none%22%20stroke%3D%22%2322D3EE%22%20stroke-width%3D%221%22%20stroke-opacity%3D%220.22%22/%3E%3Cpath%20d%3D%22M-50%20268%20C%20200%20108%2C%20420%20386%2C%20640%20216%20S%201050%2094%2C%201260%20206%22%20fill%3D%22none%22%20stroke%3D%22%2322D3EE%22%20stroke-width%3D%221%22%20stroke-opacity%3D%220.29%22/%3E%3Cpath%20d%3D%22M-50%20272%20C%20200%20102%2C%20420%20389%2C%20640%20214%20S%201050%20101%2C%201260%20209%22%20fill%3D%22none%22%20stroke%3D%22%2322D3EE%22%20stroke-width%3D%221%22%20stroke-opacity%3D%220.36%22/%3E%3Cpath%20d%3D%22M-50%20276%20C%20200%2096%2C%20420%20392%2C%20640%20212%20S%201050%20108%2C%201260%20212%22%20fill%3D%22none%22%20stroke%3D%22%2322D3EE%22%20stroke-width%3D%221%22%20stroke-opacity%3D%220.43%22/%3E%3Cpath%20d%3D%22M-50%20280%20C%20200%2090%2C%20420%20395%2C%20640%20210%20S%201050%20115%2C%201260%20215%22%20fill%3D%22none%22%20stroke%3D%22%2322D3EE%22%20stroke-width%3D%221%22%20stroke-opacity%3D%220.50%22/%3E%3Cpath%20d%3D%22M-50%20284%20C%20200%2084%2C%20420%20398%2C%20640%20208%20S%201050%20122%2C%201260%20218%22%20fill%3D%22none%22%20stroke%3D%22%2322D3EE%22%20stroke-width%3D%221%22%20stroke-opacity%3D%220.15%22/%3E%3Cpath%20d%3D%22M-50%20288%20C%20200%2078%2C%20420%20401%2C%20640%20206%20S%201050%20129%2C%201260%20221%22%20fill%3D%22none%22%20stroke%3D%22%2322D3EE%22%20stroke-width%3D%221%22%20stroke-opacity%3D%220.22%22/%3E%3Cpath%20d%3D%22M-50%20292%20C%20200%2072%2C%20420%20404%2C%20640%20204%20S%201050%20136%2C%201260%20224%22%20fill%3D%22none%22%20stroke%3D%22%2322D3EE%22%20stroke-width%3D%221%22%20stroke-opacity%3D%220.29%22/%3E%3Cpath%20d%3D%22M-50%20296%20C%20200%2066%2C%20420%20407%2C%20640%20202%20S%201050%20143%2C%201260%20227%22%20fill%3D%22none%22%20stroke%3D%22%2322D3EE%22%20stroke-width%3D%221%22%20stroke-opacity%3D%220.36%22/%3E%3Cpath%20d%3D%22M-50%20300%20C%20200%2060%2C%20420%20410%2C%20640%20200%20S%201050%20150%2C%201260%20230%22%20fill%3D%22none%22%20stroke%3D%22%2322D3EE%22%20stroke-width%3D%221%22%20stroke-opacity%3D%220.43%22/%3E%3Cpath%20d%3D%22M-50%20304%20C%20200%2054%2C%20420%20413%2C%20640%20198%20S%201050%20157%2C%201260%20233%22%20fill%3D%22none%22%20stroke%3D%22%2322D3EE%22%20stroke-width%3D%221%22%20stroke-opacity%3D%220.50%22/%3E%3Cpath%20d%3D%22M-50%20308%20C%20200%2048%2C%20420%20416%2C%20640%20196%20S%201050%20164%2C%201260%20236%22%20fill%3D%22none%22%20stroke%3D%22%2322D3EE%22%20stroke-width%3D%221%22%20stroke-opacity%3D%220.15%22/%3E%3Cpath%20d%3D%22M-50%20312%20C%20200%2042%2C%20420%20419%2C%20640%20194%20S%201050%20171%2C%201260%20239%22%20fill%3D%22none%22%20stroke%3D%22%2322D3EE%22%20stroke-width%3D%221%22%20stroke-opacity%3D%220.22%22/%3E%3Cpath%20d%3D%22M-50%20316%20C%20200%2036%2C%20420%20422%2C%20640%20192%20S%201050%20178%2C%201260%20242%22%20fill%3D%22none%22%20stroke%3D%22%2322D3EE%22%20stroke-width%3D%221%22%20stroke-opacity%3D%220.29%22/%3E%3Cpath%20d%3D%22M-50%20320%20C%20200%2030%2C%20420%20425%2C%20640%20190%20S%201050%20185%2C%201260%20245%22%20fill%3D%22none%22%20stroke%3D%22%2322D3EE%22%20stroke-width%3D%221%22%20stroke-opacity%3D%220.36%22/%3E%3Cpath%20d%3D%22M-50%20324%20C%20200%2024%2C%20420%20428%2C%20640%20188%20S%201050%20192%2C%201260%20248%22%20fill%3D%22none%22%20stroke%3D%22%2322D3EE%22%20stroke-width%3D%221%22%20stroke-opacity%3D%220.43%22/%3E%3Cpath%20d%3D%22M-50%20328%20C%20200%2018%2C%20420%20431%2C%20640%20186%20S%201050%20199%2C%201260%20251%22%20fill%3D%22none%22%20stroke%3D%22%2322D3EE%22%20stroke-width%3D%221%22%20stroke-opacity%3D%220.50%22/%3E%3C/svg%3E") center / 100% 100% no-repeat;
   }
 
   @media (min-width: 768px) {
@@ -160,11 +163,11 @@
     width: 24px;
     height: 2px;
     border-radius: 2px;
-    background: linear-gradient(90deg, var(--color-accent), var(--color-violet));
+    background: linear-gradient(90deg, var(--color-brand-cyan), var(--color-brand-green), var(--color-brand-yellow));
   }
 
-  .section-dark .eyebrow, .page-hero .eyebrow, .hero-dark .eyebrow { color: #C9B8FF; }
-  .section-dark .eyebrow::before, .page-hero .eyebrow::before, .hero-dark .eyebrow::before { background: linear-gradient(90deg, #A88BFF, #E0B3FF); }
+  .section-dark .eyebrow, .page-hero .eyebrow, .hero-dark .eyebrow { color: #7DE8F5; }
+  .section-dark .eyebrow::before, .page-hero .eyebrow::before, .hero-dark .eyebrow::before { background: linear-gradient(90deg, var(--color-brand-cyan), var(--color-brand-green), var(--color-brand-yellow)); }
 
   .h-display {
     font-family: var(--font-heading);
@@ -184,14 +187,15 @@
 
   /* Gradient words inside headings */
   .text-gradient {
-    background: linear-gradient(90deg, var(--color-accent) 0%, var(--color-violet) 100%);
+    /* Darker teal-to-green on light backgrounds so it stays readable */
+    background: linear-gradient(90deg, #0891B2 0%, #15A34A 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
 
   .section-dark .text-gradient, .page-hero .text-gradient, .hero-dark .text-gradient {
-    background-image: linear-gradient(90deg, #B69CFF 0%, #F0B8FF 100%);
+    background-image: linear-gradient(90deg, #22D3EE 0%, #6EE7A0 55%, #FDE047 100%);
   }
 
   .lead {
@@ -240,15 +244,16 @@
     font-size: 0.9375rem;
   }
 
+  /* Logo gradient with navy text: bright, on-brand and high-contrast */
   .btn-primary {
-    background: linear-gradient(90deg, var(--color-accent) 0%, var(--color-violet) 100%);
-    color: #FFFFFF;
-    box-shadow: 0 8px 24px -10px rgba(74, 31, 214, 0.65);
+    background: linear-gradient(90deg, var(--color-brand-cyan) 0%, var(--color-brand-green) 100%);
+    color: var(--color-dark);
+    box-shadow: 0 8px 24px -10px rgba(0, 180, 210, 0.7);
   }
 
   .btn-primary:hover {
     transform: translateY(-1px);
-    box-shadow: 0 14px 30px -12px rgba(124, 44, 245, 0.75);
+    box-shadow: 0 14px 30px -12px rgba(30, 200, 150, 0.75);
   }
 
   .btn-primary:disabled {
@@ -313,20 +318,20 @@
     width: 32px;
     height: 32px;
     border-radius: 999px;
-    border: 1.5px solid var(--color-violet);
-    color: var(--color-violet);
+    border: 1.5px solid #0891B2;
+    color: #0891B2;
     transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
   }
 
   a.arrow-row:hover { color: var(--color-accent); }
-  a.arrow-row:hover .arrow-dot { background: var(--color-violet); color: #FFFFFF; transform: translateX(2px); }
+  a.arrow-row:hover .arrow-dot { background: linear-gradient(135deg, var(--color-brand-cyan), var(--color-brand-green)); border-color: transparent; color: var(--color-dark); transform: translateX(2px); }
 
   /* ===== CARDS ===== */
   .card {
     background: #FFFFFF;
     border: 1px solid var(--color-line);
     border-radius: 20px;
-    box-shadow: 0 1px 2px rgba(18, 10, 51, 0.04), 0 12px 32px -18px rgba(18, 10, 51, 0.18);
+    box-shadow: 0 1px 2px rgba(11, 18, 48, 0.04), 0 12px 32px -18px rgba(11, 18, 48, 0.18);
   }
 
   .card-muted {
@@ -335,16 +340,16 @@
     border-radius: 20px;
   }
 
-  /* Soft lavender gradient tile (stats / highlights) */
+  /* Soft cyan-to-lime mist tile (stats / highlights) */
   .card-glow {
     position: relative;
     overflow: hidden;
     border-radius: 20px;
-    border: 1px solid #E3DAFF;
+    border: 1px solid #D4EEF2;
     background:
-      radial-gradient(120% 90% at 100% 100%, rgba(170, 120, 255, 0.45), transparent 55%),
-      radial-gradient(90% 80% at 0% 100%, rgba(120, 200, 255, 0.28), transparent 60%),
-      linear-gradient(160deg, #F4F0FF 0%, #EDE6FF 100%);
+      radial-gradient(120% 90% at 100% 100%, rgba(255, 212, 0, 0.28), transparent 55%),
+      radial-gradient(90% 80% at 0% 100%, rgba(0, 212, 240, 0.28), transparent 60%),
+      linear-gradient(160deg, #F1FBFC 0%, #EEFAF3 100%);
   }
 
   .card-link {
@@ -352,9 +357,9 @@
   }
 
   .card-link:hover {
-    border-color: #CDBDFF;
+    border-color: #A5E6EF;
     transform: translateY(-4px);
-    box-shadow: 0 24px 48px -24px rgba(74, 31, 214, 0.35);
+    box-shadow: 0 24px 48px -24px rgba(8, 145, 178, 0.35);
   }
 
   .tag {
@@ -363,13 +368,13 @@
     padding: 4px 12px;
     border-radius: 999px;
     background: var(--color-accent-soft);
-    border: 1px solid #E0D6FF;
+    border: 1px solid #C6EDF3;
     font-size: 0.8125rem;
     font-weight: 600;
     color: var(--color-accent);
   }
 
-  .page-hero .tag { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.18); color: #E7DEFF; }
+  .page-hero .tag { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.18); color: #CFF6FB; }
 
   .tick-list {
     display: flex;
@@ -387,8 +392,10 @@
   .tick-list svg {
     flex-shrink: 0;
     margin-top: 2px;
-    color: var(--color-violet);
+    color: #0891B2;
   }
+
+  .section-dark .tick-list svg, .page-hero .tick-list svg { color: var(--color-brand-green); }
 
   /* ===== HEADER ===== */
   .site-nav {
@@ -430,7 +437,7 @@
     min-height: 50px;
     padding: 12px 14px;
     border-radius: 10px;
-    border: 1px solid #D9D2F0;
+    border: 1px solid #CFD9E6;
     background: #FFFFFF;
     font-family: var(--font-body);
     font-size: 1rem;
@@ -441,10 +448,10 @@
 
   .form-input:focus {
     border-color: var(--color-accent);
-    box-shadow: 0 0 0 4px rgba(74, 31, 214, 0.14);
+    box-shadow: 0 0 0 4px rgba(8, 145, 178, 0.16);
   }
 
-  .form-input::placeholder { color: #6E6890; }
+  .form-input::placeholder { color: #66708F; }
 
   .form-input:disabled { background: var(--color-bg-alt); }
 

@@ -19,10 +19,10 @@ export default function TalentTeaser() {
       <div className="container-site grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
         {/* Two photos, offset like a collage */}
         <div className="reveal relative mx-auto w-full max-w-[560px] pb-10 pr-10 lg:mx-0">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-[20px] shadow-[0_30px_60px_-30px_rgba(18,10,51,0.45)]">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-[20px] shadow-[0_30px_60px_-30px_rgba(11,18,48,0.45)]">
             <Image src={photos.talentScreening.src} alt={photos.talentScreening.alt} fill sizes="(min-width: 1024px) 520px, 90vw" className="object-cover" />
           </div>
-          <div className="absolute bottom-0 right-0 aspect-[4/3] w-[48%] overflow-hidden rounded-[16px] border-4 border-white shadow-[0_20px_40px_-20px_rgba(18,10,51,0.5)]">
+          <div className="absolute bottom-0 right-0 aspect-[4/3] w-[48%] overflow-hidden rounded-[16px] border-4 border-white shadow-[0_20px_40px_-20px_rgba(11,18,48,0.5)]">
             <Image src={photos.corporateTraining.src} alt={photos.corporateTraining.alt} fill sizes="260px" className="object-cover" />
           </div>
         </div>

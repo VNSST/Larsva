@@ -103,7 +103,7 @@ export default function ServicesPage() {
           <ul className="mt-10 grid gap-5 sm:grid-cols-2">
             {deliverables.map((item) => (
               <li key={item} className="card-glow flex items-start gap-3 p-6">
-                <TickIcon className="mt-0.5 shrink-0 text-[var(--color-violet)]" />
+                <TickIcon className="mt-0.5 shrink-0 text-[#0891B2]" />
                 <span className="font-medium">{item}</span>
               </li>
             ))}

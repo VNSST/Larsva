@@ -25,12 +25,12 @@ export default function Hero() {
           sizes="100vw"
           className="-z-20 object-cover object-center"
         />
-        {/* Deep plum overlay so the white text always reads, darker at the bottom where the text sits */}
+        {/* Logo-navy overlay so the white text always reads, darker at the bottom where the text sits */}
         <div
           className="absolute inset-0 -z-10"
           style={{
             background:
-              'linear-gradient(180deg, rgba(13,7,38,0.55) 0%, rgba(13,7,38,0.70) 45%, rgba(13,7,38,0.94) 100%), radial-gradient(60% 60% at 15% 100%, rgba(74,31,214,0.45), transparent 70%)',
+              'linear-gradient(180deg, rgba(7,11,36,0.55) 0%, rgba(7,11,36,0.72) 45%, rgba(7,11,36,0.95) 100%), radial-gradient(60% 60% at 15% 100%, rgba(0,212,240,0.22), transparent 70%)',
           }}
         />
         <WaveLines className="wave-lines" />
@@ -70,7 +70,7 @@ export default function Hero() {
               {capabilities.map((c) => (
                 <li key={c} className="flex items-center gap-12 whitespace-nowrap font-display text-lg font-semibold text-[var(--color-ink)]/70">
                   {c}
-                  <span className="h-2 w-2 rounded-full bg-gradient-to-r from-[var(--color-accent)] to-[var(--color-violet)]" />
+                  <span className="h-2 w-2 rounded-full bg-gradient-to-r from-[var(--color-brand-cyan)] to-[var(--color-brand-green)]" />
                 </li>
               ))}
             </ul>

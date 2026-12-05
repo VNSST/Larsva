@@ -137,7 +137,7 @@ export default function Navbar() {
       <nav
         className={`site-nav border-b ${
           solid
-            ? 'border-[var(--color-line)] bg-white shadow-[0_8px_30px_-20px_rgba(18,10,51,0.35)]'
+            ? 'border-[var(--color-line)] bg-white shadow-[0_8px_30px_-20px_rgba(11,18,48,0.35)]'
             : 'border-white/10 bg-transparent'
         }`}
         aria-label="Main"

@@ -18,7 +18,7 @@ function ChevronDot() {
 export default function WhatWeBuild() {
   return (
     <section className="section section-alt relative isolate overflow-hidden" aria-labelledby="what-we-build">
-      <WaveLines className="pointer-events-none absolute -left-40 top-24 -z-10 hidden h-[520px] w-[900px] opacity-60 lg:block" color="#9B7BFF" />
+      <WaveLines className="pointer-events-none absolute -left-40 top-24 -z-10 hidden h-[520px] w-[900px] opacity-60 lg:block" color="#3CC9DD" />
       <div className="container-site">
         <div className="reveal mx-auto max-w-[760px] text-center">
           <p className="eyebrow justify-center">What we build</p>
@@ -50,7 +50,7 @@ export default function WhatWeBuild() {
 
                 <div className="reveal">
                   {photo && (
-                    <div className="relative aspect-[16/10] overflow-hidden rounded-[20px] shadow-[0_30px_60px_-30px_rgba(74,31,214,0.45)]">
+                    <div className="relative aspect-[16/10] overflow-hidden rounded-[20px] shadow-[0_30px_60px_-30px_rgba(8,145,178,0.40)]">
                       <Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 1024px) 620px, 100vw" className="object-cover" />
                     </div>
                   )}

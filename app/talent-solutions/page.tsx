@@ -124,7 +124,7 @@ export default function TalentSolutionsPage() {
           <ol className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
             {talentSteps.map((s, i) => (
               <li key={s.title}>
-                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-[var(--color-accent)] to-[var(--color-violet)] font-display text-lg font-bold text-white shadow-[0_10px_24px_-10px_rgba(139,44,245,0.9)]" aria-hidden="true">
+                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-[var(--color-brand-cyan)] to-[var(--color-brand-green)] font-display text-lg font-bold text-[var(--color-dark)] shadow-[0_10px_24px_-10px_rgba(0,212,240,0.8)]" aria-hidden="true">
                   {i + 1}
                 </span>
                 <h3 className="mt-5 text-xl font-bold">

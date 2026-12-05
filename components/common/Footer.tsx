@@ -17,7 +17,7 @@ const socialLinks = [
 
 export default function Footer() {
   return (
-    <footer id="site-footer" className="border-t border-white/10 bg-[#08041A] text-[var(--color-on-dark)]">
+    <footer id="site-footer" className="border-t border-white/10 bg-[#050820] text-[var(--color-on-dark)]">
       <div className="container-site py-16">
         <div className="flex flex-col gap-10 md:flex-row md:items-start md:justify-between">
           <div className="max-w-[360px]">
