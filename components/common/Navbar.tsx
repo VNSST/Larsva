@@ -68,6 +68,16 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState<string | null>(null); // expanded section in the phone menu
   const menuRefs = useRef<Record<string, HTMLLIElement | null>>({});
   const hoverTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [scrolled, setScrolled] = useState(false);
+
+  // Every page opens on a dark hero, so the bar starts transparent and turns solid once you scroll.
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [pathname]);
+  const solid = scrolled || isOpen;
 
   // Close everything on navigation.
   useEffect(() => {
@@ -111,18 +121,31 @@ export default function Navbar() {
   const isActive = (href: string) => (href === '/' ? pathname === '/' : pathname.startsWith(href));
   const linkClass = (href: string) =>
     `inline-flex items-center gap-1.5 min-h-[44px] px-3 xl:px-4 rounded-lg font-display font-medium text-[0.9375rem] transition-colors ${
-      isActive(href) ? 'text-[var(--color-accent)]' : 'text-[var(--color-ink-2)] hover:text-[var(--color-ink)]'
+      solid
+        ? isActive(href)
+          ? 'text-[var(--color-accent)]'
+          : 'text-[var(--color-ink-2)] hover:text-[var(--color-ink)]'
+        : isActive(href)
+          ? 'text-white'
+          : 'text-white/75 hover:text-white'
     }`;
 
   return (
     <header id="site-header" className="fixed inset-x-0 top-0 z-50">
       {/* The portfolio page hides <nav>, so the header's visible chrome lives on it.
           No backdrop-filter: it would trap the fixed mobile menu inside the bar. */}
-      <nav className="border-b border-[var(--color-line)] bg-white" aria-label="Main">
+      <nav
+        className={`site-nav border-b ${
+          solid
+            ? 'border-[var(--color-line)] bg-white shadow-[0_8px_30px_-20px_rgba(18,10,51,0.35)]'
+            : 'border-white/10 bg-transparent'
+        }`}
+        aria-label="Main"
+      >
         <div className="container-site flex h-[72px] items-center justify-between gap-4">
           <Link href="/" className="flex shrink-0 items-center gap-3" aria-label="Larsva home">
             <Image src="/images/larsva-logo.png" alt="Larsva" width={40} height={40} className="h-10 w-10 rounded-md" priority />
-            <span className="font-heading text-xl font-bold tracking-tight text-[var(--color-ink)]">Larsva</span>
+            <span className={`font-heading text-xl font-bold tracking-tight transition-colors ${solid ? 'text-[var(--color-ink)]' : 'text-white'}`}>Larsva</span>
           </Link>
 
           <ul className="hidden items-center gap-0.5 lg:flex">
@@ -209,7 +232,7 @@ export default function Navbar() {
             <button
               id="mobile-toggle"
               type="button"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-[var(--color-ink)] lg:hidden"
+              className={`inline-flex h-11 w-11 items-center justify-center rounded-lg lg:hidden ${solid ? 'text-[var(--color-ink)]' : 'text-white'}`}
               onClick={toggle}
               aria-label={isOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={isOpen}

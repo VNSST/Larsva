@@ -41,7 +41,7 @@ export default function TalentSolutionsPage() {
         <div className="container-site grid items-center gap-12 lg:grid-cols-[1.25fr_1fr] lg:gap-16">
           <div>
             <p className="eyebrow">Talent Solutions</p>
-            <h1 className="h-display mt-4">Hire the right people. Train the team you have.</h1>
+            <h1 className="h-display mt-4">Hire the right people. <span className="text-gradient">Train the team you have.</span></h1>
             <p className="lead mt-6 max-w-[560px]">
               Our sourcing engines find candidates and our team screens them, so you only meet people worth
               interviewing. Our corporate training upskills the people you already have.
@@ -124,7 +124,7 @@ export default function TalentSolutionsPage() {
           <ol className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
             {talentSteps.map((s, i) => (
               <li key={s.title}>
-                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[var(--color-accent)] font-display text-lg font-bold text-white" aria-hidden="true">
+                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-[var(--color-accent)] to-[var(--color-violet)] font-display text-lg font-bold text-white shadow-[0_10px_24px_-10px_rgba(139,44,245,0.9)]" aria-hidden="true">
                   {i + 1}
                 </span>
                 <h3 className="mt-5 text-xl font-bold">

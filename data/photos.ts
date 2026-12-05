@@ -8,8 +8,8 @@ export interface Photo {
 
 export const photos = {
   hero: {
-    src: '/images/photos/hero-team-in.jpg',
-    alt: 'An Indian team in a meeting room while a colleague presents',
+    src: '/images/photos/hero-team-v2.jpg',
+    alt: 'An Indian team working together on laptops around a table',
     credit: 'Smartworks Coworking, Unsplash',
   },
   websites: {
@@ -43,8 +43,8 @@ export const photos = {
     credit: 'Mina Rad, Unsplash',
   },
   corporateTraining: {
-    src: '/images/photos/corporate-training.jpg',
-    alt: 'A team working together on laptops around a table during a workshop',
+    src: '/images/photos/corporate-training-v2.jpg',
+    alt: 'A trainer leading a session as the team applauds',
     credit: 'Smartworks Coworking, Unsplash',
   },
   demoCall: {

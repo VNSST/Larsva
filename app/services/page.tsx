@@ -12,7 +12,7 @@ export default function ServicesPage() {
       <section className="page-hero">
         <div className="container-site">
           <p className="eyebrow">Services</p>
-          <h1 className="h-display mt-4 max-w-[760px]">What we build</h1>
+          <h1 className="h-display mt-4 max-w-[760px]">What we <span className="text-gradient">build</span></h1>
           <p className="lead mt-6 max-w-[600px]">
             Every project starts with a written scope and a delivery date. You see a working demo
             midway and get the full source code at the end.
@@ -99,11 +99,11 @@ export default function ServicesPage() {
       <section className="section" aria-labelledby="every-project">
         <div className="container-site">
           <p className="eyebrow">Every project</p>
-          <h2 id="every-project" className="h-section mt-3">What you get, whatever we build</h2>
+          <h2 id="every-project" className="h-section mt-4">What you get, <span className="text-gradient">whatever we build</span></h2>
           <ul className="mt-10 grid gap-5 sm:grid-cols-2">
             {deliverables.map((item) => (
-              <li key={item} className="card flex items-start gap-3 p-6">
-                <TickIcon className="mt-0.5 shrink-0 text-[var(--color-accent)]" />
+              <li key={item} className="card-glow flex items-start gap-3 p-6">
+                <TickIcon className="mt-0.5 shrink-0 text-[var(--color-violet)]" />
                 <span className="font-medium">{item}</span>
               </li>
             ))}

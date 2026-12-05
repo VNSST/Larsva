@@ -41,7 +41,7 @@ export default function AboutPage() {
       <section className="page-hero">
         <div className="container-site">
           <p className="eyebrow">About</p>
-          <h1 className="h-display mt-4 max-w-[800px]">A small team that builds and ships</h1>
+          <h1 className="h-display mt-4 max-w-[800px]">A small team that <span className="text-gradient">builds and ships</span></h1>
           <p className="lead mt-6 max-w-[620px]">
             Larsva builds websites, web apps, mobile apps and AI automations for businesses. Each project starts with a
             written scope and a delivery date, agreed before any work starts.

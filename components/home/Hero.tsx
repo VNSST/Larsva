@@ -1,63 +1,83 @@
 import Link from 'next/link';
-import { deliverables } from '@/data/services';
-import { projects } from '@/data/projects';
-import { TickIcon } from '@/components/ui/icons';
 import Image from 'next/image';
 import { photos } from '@/data/photos';
+import { projects } from '@/data/projects';
+import WaveLines from '@/components/ui/WaveLines';
+
+const capabilities = [
+  'Websites',
+  'Web apps and MVPs',
+  'Mobile apps',
+  'AI automation',
+  'Tech hiring',
+  'Corporate training',
+];
 
 export default function Hero() {
   return (
-    <section className="pt-[128px] pb-16 md:pt-[152px] md:pb-20">
-      <div className="container-site grid items-center gap-12 lg:grid-cols-[1fr_1.05fr] lg:gap-12">
-        <div>
-          <p className="eyebrow">Websites, apps and AI automation</p>
-          <h1 className="h-display mt-4">We build it. You launch it.</h1>
-          <p className="lead mt-6 max-w-[540px]">
-            Built around your requirement, delivered on a clear timeline. Book a free 30-minute demo and get a proposal
-            within 24 hours.
+    <>
+      <section className="hero-dark relative isolate flex min-h-[640px] items-end overflow-hidden bg-[var(--color-dark)] pb-16 pt-36 md:min-h-[86vh] md:pb-24">
+        <Image
+          src={photos.hero.src}
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="-z-20 object-cover object-center"
+        />
+        {/* Deep plum overlay so the white text always reads, darker at the bottom where the text sits */}
+        <div
+          className="absolute inset-0 -z-10"
+          style={{
+            background:
+              'linear-gradient(180deg, rgba(13,7,38,0.55) 0%, rgba(13,7,38,0.70) 45%, rgba(13,7,38,0.94) 100%), radial-gradient(60% 60% at 15% 100%, rgba(74,31,214,0.45), transparent 70%)',
+          }}
+        />
+        <WaveLines className="wave-lines" />
+
+        <div className="container-site text-center">
+          <p className="eyebrow justify-center">Websites · Apps · AI · Talent</p>
+          <h1 className="h-display mx-auto mt-5 max-w-[980px] text-white">
+            We build it. <span className="text-gradient">You launch it.</span>
+          </h1>
+          <p className="mx-auto mt-6 max-w-[640px] text-lg leading-relaxed text-[var(--color-on-dark)]">
+            Websites, apps and AI automation built around your requirement and delivered on a clear timeline. Book a
+            free 30-minute demo and get a proposal within 24 hours.
           </p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Link href="/book-a-demo" className="btn btn-primary">Book a demo</Link>
+          <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
+            <Link href="/book-a-demo" className="btn btn-primary">Book a free demo</Link>
             <Link href="/works" className="btn btn-outline">See our work</Link>
           </div>
-          <p className="mt-8 text-sm leading-8 text-[var(--color-ink-2)]">
+          <p className="mt-10 text-sm text-white/60">
             Recently built:{' '}
             {projects.map((p, i) => (
               <span key={p.slug}>
                 {i > 0 && <span aria-hidden="true"> · </span>}
-                <a href={p.url} target="_blank" rel="noopener noreferrer" className="font-medium text-[var(--color-ink)] underline decoration-[var(--color-line)] underline-offset-4 hover:decoration-[var(--color-ink)]">
+                <a href={p.url} target="_blank" rel="noopener noreferrer" className="tap-link font-medium text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">
                   {p.name}
                 </a>
               </span>
             ))}
           </p>
         </div>
+      </section>
 
-        <div className="relative aspect-[4/3] overflow-hidden rounded-[20px] bg-[var(--color-bg-alt)]">
-          <Image
-            src={photos.hero.src}
-            alt={photos.hero.alt}
-            fill
-            priority
-            sizes="(min-width: 1024px) 560px, 100vw"
-            className="object-cover object-right"
-          />
+      {/* Capability strip, scrolling gently like a logo wall */}
+      <div className="border-b border-[var(--color-line)] bg-white py-6" aria-label="What we do">
+        <div className="marquee" aria-hidden="true">
+          {[0, 1].map((k) => (
+            <ul key={k} className="marquee-track">
+              {capabilities.map((c) => (
+                <li key={c} className="flex items-center gap-12 whitespace-nowrap font-display text-lg font-semibold text-[var(--color-ink)]/70">
+                  {c}
+                  <span className="h-2 w-2 rounded-full bg-gradient-to-r from-[var(--color-accent)] to-[var(--color-violet)]" />
+                </li>
+              ))}
+            </ul>
+          ))}
         </div>
+        <p className="sr-only">{capabilities.join(', ')}</p>
       </div>
-
-      <div className="container-site mt-14">
-        <aside className="card-muted px-6 py-5 md:px-8" aria-labelledby="what-you-get">
-          <h2 id="what-you-get" className="text-base font-bold">What you get</h2>
-          <ul className="mt-4 grid gap-x-8 gap-y-3 sm:grid-cols-2 lg:grid-cols-4">
-            {deliverables.map((item) => (
-              <li key={item} className="flex items-start gap-3 text-[0.9375rem] leading-snug">
-                <TickIcon size={18} className="mt-0.5 shrink-0 text-[var(--color-accent)]" />
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
-        </aside>
-      </div>
-    </section>
+    </>
   );
 }

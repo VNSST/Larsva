@@ -4,6 +4,7 @@ export interface Service {
   slug: string;
   title: string;
   summary: string;
+  tagline: string;
   timeline: string;
   includes: string[];
 }
@@ -13,6 +14,7 @@ export const services: Service[] = [
     slug: 'websites',
     title: 'Websites',
     summary: 'Business sites that load fast, work on phones and bring in enquiries.',
+    tagline: 'Fast. Mobile-first. Built to bring in enquiries.',
     timeline: '1 to 2 weeks',
     includes: [
       'Design and build for phones, tablets and desktops',
@@ -25,6 +27,7 @@ export const services: Service[] = [
     slug: 'web-apps',
     title: 'Web apps and MVPs',
     summary: 'Dashboards, portals and first product versions with logins, payments and admin.',
+    tagline: 'Logins. Payments. Admin. Ready for real users.',
     timeline: '4 to 8 weeks',
     includes: [
       'User sign-up, logins and roles',
@@ -37,6 +40,7 @@ export const services: Service[] = [
     slug: 'mobile-apps',
     title: 'Mobile apps',
     summary: 'Android and iOS apps, built and published to the stores under your name.',
+    tagline: 'Android and iOS. Your name on the store.',
     timeline: '6 to 10 weeks',
     includes: [
       'One app for both Android and iOS',
@@ -49,6 +53,7 @@ export const services: Service[] = [
     slug: 'ai-automation',
     title: 'AI automation',
     summary: 'Chat assistants, document search and workflows that remove manual work.',
+    tagline: 'Less manual work. More done.',
     timeline: '2 to 4 weeks',
     includes: [
       'Chat assistants that answer from your own documents',

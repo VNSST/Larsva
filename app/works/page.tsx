@@ -23,7 +23,7 @@ export default function WorksPage() {
       <section className="page-hero">
         <div className="container-site">
           <p className="eyebrow">Work</p>
-          <h1 className="h-display mt-4">Our work</h1>
+          <h1 className="h-display mt-4">Our <span className="text-gradient">work</span></h1>
           <p className="lead mt-6 max-w-[600px]">Live sites and apps we have built, what each client needed and what we delivered.</p>
         </div>
       </section>

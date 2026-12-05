@@ -21,7 +21,7 @@ export default function ContactPage() {
       <section className="page-hero">
         <div className="container-site">
           <p className="eyebrow">Contact</p>
-          <h1 className="h-display mt-4">Contact us</h1>
+          <h1 className="h-display mt-4">Contact <span className="text-gradient">us</span></h1>
           <p className="lead mt-6 max-w-[600px]">
             Email, call or book a demo below. We reply within 24 hours.
           </p>
