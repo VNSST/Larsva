@@ -29,7 +29,7 @@ type PageId = 'contact' | 'followup' | 'quote' | 'payment' | 'delivery' | 'activ
 
 const PAGES: { id: PageId; label: string; hint: string }[] = [
   { id: 'contact', label: 'Contact', hint: 'Who is this lead?' },
-  { id: 'followup', label: 'Follow-up', hint: 'What they need and when to call back' },
+  { id: 'followup', label: 'Follow-up', hint: 'When to call back and who owns it' },
   { id: 'quote', label: 'Quote', hint: 'What we quoted and the timeframe' },
   { id: 'payment', label: 'Payment', hint: 'Money agreed and received' },
   { id: 'delivery', label: 'Delivery', hint: 'Who delivers and the support plan' },
@@ -276,14 +276,21 @@ export default function LeadDrawer({ lead, people, onClose, onSaved, onDeleted }
               <div className="sm:col-span-2">
                 <SourcePicker value={form.source} onChange={(v) => set('source', v)} />
               </div>
+              <Field label="Description" wide>
+                <textarea className={`${input} !min-h-[96px]`} rows={3} value={form.description} onChange={(e) => set('description', e.target.value)} placeholder="What do they need? Anything useful from the first conversation." />
+              </Field>
             </div>
           )}
 
           {current === 'followup' && (
             <div className="grid gap-4 sm:grid-cols-2">
-              <Field label="Description" wide>
-                <textarea className={`${input} !min-h-[140px]`} rows={5} value={form.description} onChange={(e) => set('description', e.target.value)} placeholder="What do they need? Anything useful from the conversation." />
-              </Field>
+              {form.description && (
+                <div className="card-muted px-4 py-3 sm:col-span-2">
+                  <span className="text-xs font-semibold uppercase tracking-wide text-[var(--color-ink-2)]">Description</span>
+                  <p className="mt-1 line-clamp-3 whitespace-pre-line text-[0.95rem]">{form.description}</p>
+                  <button type="button" className="mt-1 text-sm font-semibold text-[var(--color-accent)] hover:underline" onClick={() => setPage('contact')}>Edit on Contact</button>
+                </div>
+              )}
               <Field label="Next follow-up">
                 <input className={input} type="date" value={form.nextFollowUp} onChange={(e) => set('nextFollowUp', e.target.value)} />
                 <span className="mt-2 flex flex-wrap gap-1.5">
