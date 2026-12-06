@@ -16,6 +16,11 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
+        // Private page: tell search engines never to index it
+        source: '/leads-management',
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive' }],
+      },
+      {
         source: '/(.*)',
         headers: [
           {
