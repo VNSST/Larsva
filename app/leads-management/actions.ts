@@ -11,6 +11,7 @@ import {
   tooManyAttempts,
 } from '@/lib/leadsAuth';
 import { addNote, deleteLead, listLeads, saveLead, storageKind } from '@/lib/leads/store';
+import { describeGoogleKey } from '@/lib/googleKey';
 import type { Lead, LeadInput, StorageKind } from '@/lib/leads/types';
 
 export type LoginState = { error?: string };
@@ -56,7 +57,8 @@ function describe(e: unknown): string {
   const data = err?.response?.data;
   const detail =
     (typeof data?.error === 'object' && data.error?.message) || data?.error_description || (typeof data?.error === 'string' && data.error) || err?.message || 'unknown error';
-  return `${detail}${err?.code ? ` (${err.code})` : ''}`.slice(0, 300);
+  const keyHint = /DECODER|PEM|private key|ERR_OSSL/i.test(String(detail)) ? ` — GOOGLE_PRIVATE_KEY looks like: ${describeGoogleKey()}` : '';
+  return `${detail}${err?.code ? ` (${err.code})` : ''}`.slice(0, 300) + keyHint;
 }
 
 export type Result<T> = { ok: true; data: T } | { ok: false; error: string };

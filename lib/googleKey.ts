@@ -22,9 +22,33 @@ export function googlePrivateKey(raw = process.env.GOOGLE_PRIVATE_KEY): string |
 
   // Rebuild the PEM from its base64 body so spaces or missing line breaks don't matter.
   const match = key.match(/-----BEGIN ([A-Z ]*PRIVATE KEY)-----([\s\S]*?)-----END \1-----/);
-  if (!match) return key;
-  const [, label, body] = match;
+  let label = 'PRIVATE KEY';
+  let body = key;
+  if (match) {
+    [, label, body] = match;
+  } else if (/-----BEGIN/.test(key) || /-----END/.test(key)) {
+    // Only one marker made it in: drop whatever markers there are and rebuild.
+    body = key.replace(/-----(BEGIN|END)[A-Z ]*-----/g, '');
+  } else if (!/^[A-Za-z0-9+/=\s]{200,}$/.test(key)) {
+    return key; // not something we can repair
+  }
   const base64 = body.replace(/[^A-Za-z0-9+/=]/g, '');
   const lines = base64.match(/.{1,64}/g) ?? [];
   return `-----BEGIN ${label}-----\n${lines.join('\n')}\n-----END ${label}-----\n`;
+}
+
+/** A description of the key's shape for error messages. Reveals nothing secret. */
+export function describeGoogleKey(raw = process.env.GOOGLE_PRIVATE_KEY): string {
+  if (!raw) return 'GOOGLE_PRIVATE_KEY is not set';
+  const t = raw.trim();
+  const body = (googlePrivateKey(raw) || '').replace(/-----[^-]+-----/g, '').replace(/\s/g, '');
+  return [
+    `${t.length} characters`,
+    `begins with ${JSON.stringify(t.slice(0, 11))}`,
+    `BEGIN line: ${/-----BEGIN [A-Z ]*PRIVATE KEY-----/.test(t) ? 'yes' : 'no'}`,
+    `END line: ${/-----END [A-Z ]*PRIVATE KEY-----/.test(t) ? 'yes' : 'no'}`,
+    `escaped \\n: ${t.includes('\\n') ? 'yes' : 'no'}`,
+    `line breaks: ${(t.match(/\n/g) || []).length}`,
+    `key body: ${body.length} characters (a valid Google key is about 1,600)`,
+  ].join(', ');
 }
