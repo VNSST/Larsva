@@ -23,7 +23,7 @@ export const SERVICES = [
 ] as const;
 export type Service = (typeof SERVICES)[number]['id'];
 
-export const SOURCES = ['Website form', 'Referral', 'LinkedIn', 'Instagram', 'WhatsApp', 'Cold outreach', 'Event', 'Other'];
+export const SOURCES = ['Website form', 'Meta Ads', 'Google Ads', 'Referral', 'LinkedIn', 'Instagram', 'WhatsApp', 'Cold outreach', 'Event', 'Other'];
 
 export const PAYMENT_STATUSES = [
   { id: 'not_started', label: 'Not started' },
