@@ -140,9 +140,14 @@ async function storeInGoogleSheets(data: ConsultationData): Promise<void> {
 
   const sheets = google.sheets({ version: 'v4', auth });
 
+  // Write to the "Website form" tab when the workbook has one, otherwise the first tab.
+  const meta = await sheets.spreadsheets.get({ spreadsheetId: GOOGLE_SHEET_ID, fields: 'sheets.properties.title' });
+  const titles = meta.data.sheets?.map((s) => s.properties?.title ?? '') ?? [];
+  const tab = titles.includes('Website form') ? 'Website form' : titles[0] || 'Sheet1';
+
   await sheets.spreadsheets.values.append({
     spreadsheetId: GOOGLE_SHEET_ID,
-    range: 'Sheet1!A:E',
+    range: `'${tab.replace(/'/g, "''")}'!A:E`,
     valueInputOption: 'USER_ENTERED',
     requestBody: {
       values: [
