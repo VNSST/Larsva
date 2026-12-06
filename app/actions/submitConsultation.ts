@@ -3,6 +3,7 @@
 import nodemailer from 'nodemailer';
 import { google } from 'googleapis';
 import { saveLead } from '@/lib/leads/store';
+import { googlePrivateKey } from '@/lib/googleKey';
 import { emptyLead, type Service } from '@/lib/leads/types';
 
 interface ConsultationData {
@@ -122,7 +123,7 @@ async function sendEmailNotification(data: ConsultationData): Promise<void> {
 
 async function storeInGoogleSheets(data: ConsultationData): Promise<void> {
   const GOOGLE_CLIENT_EMAIL = process.env.GOOGLE_CLIENT_EMAIL;
-  const GOOGLE_PRIVATE_KEY = process.env.GOOGLE_PRIVATE_KEY?.replace(/\\n/g, '\n');
+  const GOOGLE_PRIVATE_KEY = googlePrivateKey();
   const GOOGLE_SHEET_ID = process.env.GOOGLE_SHEET_ID;
 
   if (!GOOGLE_CLIENT_EMAIL || !GOOGLE_PRIVATE_KEY || !GOOGLE_SHEET_ID) {
