@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { cookies } from 'next/headers';
 import { LEADS_COOKIE, isValidSession } from '@/lib/leadsAuth';
 import LoginForm from './LoginForm';
-import { logout } from './actions';
+import LeadsApp from './LeadsApp';
 
 // Private page: not linked anywhere, not in the sitemap, and kept out of search results.
 export const metadata: Metadata = {
@@ -30,24 +30,9 @@ export default async function LeadsManagementPage() {
 
   return (
     <>
-      <section className="page-hero">
-        <div className="container-site flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <div>
-            <p className="eyebrow">Private</p>
-            <h1 className="h-display mt-4">
-              Leads <span className="text-gradient">management</span>
-            </h1>
-          </div>
-          <form action={logout}>
-            <button type="submit" className="btn btn-outline btn-sm">Sign out</button>
-          </form>
-        </div>
-      </section>
-      <section className="section">
-        <div className="container-site">
-          <div className="card-muted p-8 text-center text-[var(--color-ink-2)]">Content coming soon.</div>
-        </div>
-      </section>
+      {/* Full-screen app: hide the marketing site's header and footer on this page */}
+      <style>{`#site-header, #site-footer { display: none !important; }`}</style>
+      <LeadsApp />
     </>
   );
 }

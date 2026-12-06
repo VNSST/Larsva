@@ -538,4 +538,16 @@
   /* ===== FAQ ===== */
   .faq summary::-webkit-details-marker { display: none; }
   .faq summary:focus-visible { outline-offset: -2px; border-radius: 20px; }
+
+  /* ===== LEADS MANAGER: stage colours ===== */
+  .stage-dot { display: inline-block; width: 9px; height: 9px; border-radius: 999px; }
+  .stage-new { --stage: #64748B; --stage-soft: #EEF2F6; --stage-ink: #334155; }
+  .stage-contacted { --stage: #0891B2; --stage-soft: #E0F6FA; --stage-ink: #0B5F77; }
+  .stage-follow_up { --stage: #D97706; --stage-soft: #FEF3D7; --stage-ink: #92400E; }
+  .stage-quoted { --stage: #7C3AED; --stage-soft: #F0E9FE; --stage-ink: #5B21B6; }
+  .stage-payment_pending { --stage: #CA8A04; --stage-soft: #FEF9C3; --stage-ink: #854D0E; }
+  .stage-converted { --stage: #16A34A; --stage-soft: #DCFCE7; --stage-ink: #166534; }
+  .stage-not_converted { --stage: #DC2626; --stage-soft: #FEE2E2; --stage-ink: #991B1B; }
+  .stage-dot, .stage-bar { background: var(--stage); }
+  .stage-pill { background: var(--stage-soft); color: var(--stage-ink); }
 }

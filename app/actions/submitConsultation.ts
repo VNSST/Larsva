@@ -2,6 +2,8 @@
 
 import nodemailer from 'nodemailer';
 import { google } from 'googleapis';
+import { saveLead } from '@/lib/leads/store';
+import { emptyLead, type Service } from '@/lib/leads/types';
 
 interface ConsultationData {
   fullName: string;
@@ -155,6 +157,32 @@ async function storeInGoogleSheets(data: ConsultationData): Promise<void> {
   });
 }
 
+// Maps the form's "Looking for help with: Websites, AI automation, Other (…)" text to service types.
+const SERVICE_MATCH: [RegExp, Service][] = [
+  [/web apps? and mvps?/i, 'webapp'],
+  [/\bwebsites?\b/i, 'website'],
+  [/mobile apps?/i, 'webapp'],
+  [/ai automation/i, 'ai_automation'],
+  [/talent solutions/i, 'hiring'],
+  [/corporate training/i, 'training'],
+  [/\bother\b/i, 'other'],
+];
+
+/** Every demo request also lands in /leads-management as a New lead. */
+async function addToLeadsManager(data: ConsultationData): Promise<void> {
+  const services = [...new Set(SERVICE_MATCH.filter(([re]) => re.test(data.startupIdea)).map(([, s]) => s))];
+  await saveLead({
+    ...emptyLead(),
+    name: data.fullName,
+    email: data.email,
+    mobile: data.phone,
+    source: 'Website form',
+    description: data.startupIdea,
+    stage: 'new',
+    services,
+  });
+}
+
 export async function submitConsultation(
   data: ConsultationData
 ): Promise<{ success: boolean; error?: string }> {
@@ -186,8 +214,9 @@ export async function submitConsultation(
       return { success: false, error: 'Too many submissions. Please try again later.' };
     }
 
-    // Email and Google Sheets run at the same time, so the email goes out immediately.
-    const [email, sheet] = await Promise.allSettled([sendEmailNotification(data), storeInGoogleSheets(data)]);
+    // Email, Google Sheets and the leads manager run at the same time, so the email goes out immediately.
+    const [email, sheet, lead] = await Promise.allSettled([sendEmailNotification(data), storeInGoogleSheets(data), addToLeadsManager(data)]);
+    if (lead.status === 'rejected') console.error('Adding to leads manager failed:', lead.reason);
     if (email.status === 'rejected') console.error('Email notification failed:', email.reason);
     if (sheet.status === 'rejected') console.error('Google Sheets storage failed:', sheet.reason);
 
