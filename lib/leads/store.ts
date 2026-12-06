@@ -1,10 +1,12 @@
 // Storage for the leads manager.
-// Production: a "Leads" tab in the same Google Sheet the website form already uses
-// (GOOGLE_CLIENT_EMAIL, GOOGLE_PRIVATE_KEY, GOOGLE_SHEET_ID). Each row has readable columns
-// plus the full lead as JSON in the last column, which is the source of truth.
-// Without those settings (e.g. on a laptop) it falls back to a local JSON file.
+// Default: a JSON file on the server. In production it lives in ~/larsva-data/, outside the
+// deployed site folder, so redeploys don't wipe it; each write also keeps a backup copy.
+// Set LEADS_DATA_FILE to choose another path.
+// Optional: set LEADS_STORAGE=sheets (plus GOOGLE_CLIENT_EMAIL, GOOGLE_PRIVATE_KEY, GOOGLE_SHEET_ID)
+// to keep leads in a "Leads" tab of a Google Sheet instead.
 import { randomUUID } from 'crypto';
 import { promises as fs } from 'fs';
+import os from 'os';
 import path from 'path';
 import { google, type sheets_v4 } from 'googleapis';
 import { googlePrivateKey } from '../googleKey';
@@ -104,7 +106,7 @@ interface Backend {
 }
 
 function sheetsConfigured() {
-  return !!(process.env.GOOGLE_CLIENT_EMAIL && process.env.GOOGLE_PRIVATE_KEY && process.env.GOOGLE_SHEET_ID);
+  return process.env.LEADS_STORAGE === 'sheets' && !!(process.env.GOOGLE_CLIENT_EMAIL && process.env.GOOGLE_PRIVATE_KEY && process.env.GOOGLE_SHEET_ID);
 }
 
 function sheetsBackend(): Backend {
@@ -199,7 +201,11 @@ function sheetsBackend(): Backend {
 }
 
 function fileBackend(): Backend {
-  const file = process.env.LEADS_DATA_FILE || path.join(process.cwd(), '.data', 'leads.json');
+  const file =
+    process.env.LEADS_DATA_FILE ||
+    (process.env.NODE_ENV === 'production'
+      ? path.join(os.homedir(), 'larsva-data', 'leads.json')
+      : path.join(process.cwd(), '.data', 'leads.json'));
   async function read(): Promise<Lead[]> {
     try {
       return (JSON.parse(await fs.readFile(file, 'utf8')) as Partial<Lead>[]).map(normalise);
@@ -211,6 +217,7 @@ function fileBackend(): Backend {
     await fs.mkdir(path.dirname(file), { recursive: true });
     const tmp = `${file}.${process.pid}.tmp`;
     await fs.writeFile(tmp, JSON.stringify(leads, null, 2));
+    await fs.copyFile(file, `${file.replace(/\.json$/, '')}.backup.json`).catch(() => undefined); // previous version
     await fs.rename(tmp, file); // atomic replace
   }
   return {

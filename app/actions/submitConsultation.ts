@@ -226,8 +226,8 @@ export async function submitConsultation(
     if (email.status === 'rejected') console.error('Email notification failed:', email.reason);
     if (sheet.status === 'rejected') console.error('Google Sheets storage failed:', sheet.reason);
 
-    // If the request reached neither the inbox nor the sheet, tell the visitor instead of losing the lead.
-    if (email.status === 'rejected' && sheet.status === 'rejected') {
+    // If the request reached neither the inbox, the sheet nor the leads dashboard, tell the visitor instead of losing the lead.
+    if (email.status === 'rejected' && sheet.status === 'rejected' && lead.status === 'rejected') {
       return {
         success: false,
         error: 'Sorry, we could not send your request just now. Please email info@larsva.com or call +91 91338 04790.',

@@ -186,12 +186,6 @@ export default function LeadsApp() {
       </header>
 
       <main className="mx-auto max-w-[1500px] px-4 pb-16 pt-6 md:px-6">
-        {storage === 'file' && (
-          <p className="mb-5 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
-            <b>Saving to a local file.</b> Google Sheets isn’t connected here, so leads are stored on this server only and may be lost when the site is redeployed.
-            Set GOOGLE_CLIENT_EMAIL, GOOGLE_PRIVATE_KEY and GOOGLE_SHEET_ID to store them in a “Leads” tab of your Google Sheet.
-          </p>
-        )}
         {error && (
           <p role="alert" className="mb-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
             {error} <button type="button" className="font-semibold underline" onClick={load}>Retry</button>
