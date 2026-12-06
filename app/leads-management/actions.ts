@@ -51,6 +51,14 @@ async function requireSession() {
   }
 }
 
+function describe(e: unknown): string {
+  const err = e as { message?: string; code?: number | string; response?: { data?: { error?: { message?: string } | string; error_description?: string } } };
+  const data = err?.response?.data;
+  const detail =
+    (typeof data?.error === 'object' && data.error?.message) || data?.error_description || (typeof data?.error === 'string' && data.error) || err?.message || 'unknown error';
+  return `${detail}${err?.code ? ` (${err.code})` : ''}`.slice(0, 300);
+}
+
 export type Result<T> = { ok: true; data: T } | { ok: false; error: string };
 
 async function run<T>(fn: () => Promise<T>): Promise<Result<T>> {
@@ -59,7 +67,11 @@ async function run<T>(fn: () => Promise<T>): Promise<Result<T>> {
     return { ok: true, data: await fn() };
   } catch (e) {
     console.error('Leads action failed:', e);
-    return { ok: false, error: e instanceof Error && e.message === 'Not signed in' ? 'Your session has ended. Please sign in again.' : 'Something went wrong. Please try again.' };
+    if (e instanceof Error && e.message === 'Not signed in') {
+      return { ok: false, error: 'Your session has ended. Please sign in again.' };
+    }
+    // Only signed-in users reach this point, so it is safe to say what went wrong (e.g. a Google Sheets permission error).
+    return { ok: false, error: `Something went wrong: ${describe(e)}` };
   }
 }
 
